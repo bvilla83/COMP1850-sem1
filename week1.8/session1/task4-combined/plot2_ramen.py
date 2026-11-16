@@ -19,37 +19,62 @@ def show_histogram_of_ramen_scores(data):
     '''
     Create a histogram to show the distribution of numbers of stars given to ramen.
     '''
-    pass
+    number_of_stars = data["Stars"]
+    number_of_stars.hist()
+    plt.show()
 
 def show_bar_chart_stars_per_manufacturer(data):
     '''
     Create a bar chart showing the average rating per manufacturer
     '''
-    pass
+    data["Stars"] = pd.to_numeric(data["Stars"], errors="coerce")
 
+    stars_average = data.groupby("Brand")["Stars"].mean()
+    print(stars_average)
+
+    stars_average.plot(kind="bar", color="#eff542", title="Average Rating")
+    plt.show()
+    
 def show_bar_chart_stars_per_country(data):
     '''
     Create a bar chart showing the average rating per country
     '''
-    pass
+    data["Stars"] = pd.to_numeric(data["Stars"], errors="coerce")
+
+    stars_average = data.groupby("Country")["Stars"].mean()
+    print(stars_average)
+
+    stars_average.plot(kind="bar", color="#eff542", title="Average Rating")
+    plt.show()
+    
 
 def find_best_per_country(data, country):
     '''
     Find and return the index of the row with the highest rating per country.
     If there are two with equal rating, you can return either.
     '''
-    pass
+    current_data = data[data["Country"] == country]
+    highest_data = current_data["Stars"].idxmax()
+    print(f"Highest Rating Index: {highest_data}")
 
 def find_worst_per_country(data, country):
     '''
     Find and return the index of the row with the lowest rating per country.
     '''
-    pass
+    current_data = data[data["Country"] == country]
+    lowest_data = current_data["Stars"].idxmin()
+    print(f"Lowest Rating Index: {lowest_data}")
 
 def show_piechart_of_manufacturers_by_country(data, country):
     '''
     Create a pie chart showing the percentage of each manufacturer in the country
     '''
+    filtered_df = data[data["Country"] == country]
+
+    manufacturer_percentages = filtered_df["Brand"].value_counts(normalize=True) * 100
+
+    manufacturer_percentages.plot(kind="pie", colors=["#E57A44", "#8AB9B5", "#F5E6E8", "#481620"])
+    plt.show()    
 
 def print_ramen_rating(rating):
     '''
@@ -61,14 +86,32 @@ def print_ramen_rating(rating):
     Country of Origin:
     Stars:
     '''
-    pass
+    name = rating["Variety"]
+    ramen_type = rating["Style"]
+    manufacturer = rating["Brand"]
+    country_origin = rating["Country"]
+    stars = rating["Stars"]
+
+    print(f"Name: {name}")
+    print(f"Type of Ramen: {ramen_type}")
+    print(f"Manufacturer: {manufacturer}")
+    print(f"Country of Origin: {country_origin}")
+    print(f"Stars: {stars}")
+
 
 def show_top_ten(data):
     '''
     Select the top-ten ramen and print them out in order of lowest rating to highest
     You may want to call your print_ramen_rating() function for this.
     '''
-    pass
+    sorted_df = data.sort_values(by=["Stars"], ascending=False)
+    sorted_df = sorted_df.drop(sorted_df[sorted_df["Stars"] == "Unrated"].index)
+    top_ten = sorted_df.head(10)
+
+    top_ten = top_ten.sort_values(by=["Stars"])
+    
+    for i in range(9, -1, -1):
+        print_ramen_rating(top_ten.iloc[i])
 
 def random_ramen_review(data):
     '''
@@ -78,7 +121,10 @@ def random_ramen_review(data):
         A graph showing where it is on the histogram (you can add a vertical line at a specific value)
         Anything else you think would be interesting!
     '''
-    pass
+    random_index = random.randint(0, len(data))
+    random_review = data.iloc[random_index]
+
+    print_ramen_rating(random_review)
 
 
 def menu():
