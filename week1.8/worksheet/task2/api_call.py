@@ -1,9 +1,10 @@
 
 import httpx
+import pandas as pd
 
 base_url = "https://dummyjson.com/"
 
-content = "posts/1"
+content = "products/search?q=apple"
 
 url = base_url + content  # API request
 
@@ -13,4 +14,8 @@ print(response.status_code)   # HTTP response
 
 content = response.json()   # JSON data
 
-print(content)
+products = content['products']
+
+df = pd.DataFrame(products)
+
+print(len(df))

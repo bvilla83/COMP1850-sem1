@@ -3,7 +3,7 @@ import httpx
 import pandas as pd
 import matplotlib.pyplot as plt
 
-api_key="U6KXJTZC2E8VGH39PD7UMG4BZ"   # your API key
+api_key="Q9BVX9LHRK9ELRMRKC6R265BF"   # your API key
 
 city="Leeds"     # city location
 country="UK"     # country location
@@ -22,6 +22,9 @@ response = httpx.get(url)
 # status code (should be checked)
 print(response.status_code)
 
+if (response.status_code != 200):
+    raise Exception("Response did not return 200!")
+
 # json data
 data = response.json()
 
@@ -37,9 +40,19 @@ print(temp_data)
 
 df = pd.DataFrame(temp_data)
 
+def convertToCelcius(fahrenheit: int):
+    return (fahrenheit - 32) * (5/9)
+
+df['tempmax'] = df['tempmax'].apply(convertToCelcius)
+df['tempmin'] = df['tempmin'].apply(convertToCelcius)
+df['temp'] = df['temp'].apply(convertToCelcius)
+
 # using matplotlib plot the 3 data sets: (tempmin,temp,tempmax) as line graphs
 
 df.plot()
+
+plt.xlabel("Given Day (over the past 14)")
+plt.ylabel("Temperature (Celcius)")
 
 plt.show()
 
