@@ -8,7 +8,16 @@
 .tables
 
 -- To see the attributes belonging to each table
-.schema customers
+.schema reviews
 
 -- And to see a count of the total number of tuples
-SELECT COUNT(*) as Cardinality FROM customers; 
+SELECT COUNT(*) as Cardinality FROM reviews; 
+
+-- Table,       Degree,         Cardinality
+-- Customers    8               180   
+-- restaurants  5               30
+-- menu_items   6               270
+-- drivers      4               18
+-- orders       10              1300
+-- order_items  6               2693
+-- reviews      5               412
