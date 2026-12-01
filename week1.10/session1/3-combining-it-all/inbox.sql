@@ -1,0 +1,1 @@
+SELECT ROUND(AVG(delivery_fee), 2) FROM orders; -- 2.37

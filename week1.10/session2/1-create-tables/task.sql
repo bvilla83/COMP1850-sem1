@@ -1,0 +1,2 @@
+-- Rewards(reward_id, name, points_cost, tier_required)
+-- Reward_Transactions(order_id || reward_id PRIMARY_KEY, order_id FOREIGN_KEY, reward_id FOREIGN_KEY, points_cost)
